@@ -1,0 +1,16 @@
+name: probe
+on: [workflow_dispatch, push]
+jobs:
+  probe:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe env
+        run: |
+          set -x
+          sw_vers
+          xcodebuild -version
+          xcrun simctl list runtimes
+          xcrun simctl list devices available | head -60
+          command -v xcodegen || true
+          xcodebuild -showsdks
